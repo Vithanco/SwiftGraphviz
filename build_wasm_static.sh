@@ -105,7 +105,7 @@ get_graphviz_source() {
         # gen_version.py reads git history, and the release tag sits on a merge commit, so with .git it
         # stamps "16.1.1~dev.<date>" into the binary instead of the release version.
         if [ ! -d "$GRAPHVIZ_SRC" ]; then
-            git clone --depth 1 --branch 16.1.0 https://gitlab.com/graphviz/graphviz.git "$GRAPHVIZ_SRC"
+            git clone --depth 1 --branch 16.1.2 https://gitlab.com/graphviz/graphviz.git "$GRAPHVIZ_SRC"
             rm -rf "$GRAPHVIZ_SRC/.git"
         fi
     fi

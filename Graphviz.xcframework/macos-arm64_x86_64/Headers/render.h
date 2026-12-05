@@ -41,7 +41,7 @@
 extern "C" {
 #endif
 
-    typedef struct epsf_s {
+    typedef struct {
 	int macro_id;
 	pointf offset;
     } epsf_t;
@@ -69,7 +69,10 @@ extern "C" {
                                      bezier*, uint32_t sflag);
     RENDER_API void arrowOrthoClip(edge_t*, pointf *ps, size_t, size_t, bezier*,
                                    uint32_t sflag, uint32_t eflag);
-    RENDER_API void beginpath(path *, Agedge_t *, int, pathend_t *, bool);
+
+/// @param is_flat_edge Is this a flat edge, as opposed to a regular edge?
+RENDER_API void beginpath(path *, Agedge_t *, bool is_flat_edge, pathend_t *,
+                          bool);
     RENDER_API void bezier_clip(inside_t * inside_context,
 			    bool(*insidefn) (inside_t * inside_context,
 						pointf p), pointf * sp, bool left_inside);
@@ -96,7 +99,10 @@ extern "C" {
     RENDER_API bool emit_once(char *message);
     RENDER_API void emit_once_reset(void);
     RENDER_API void emit_map_rect(GVJ_t *job, boxf b);
-    RENDER_API void endpath(path *, Agedge_t *, int, pathend_t *, bool);
+
+/// @param is_flat_edge Is this a flat edge, as opposed to a regular edge?
+RENDER_API void endpath(path *, Agedge_t *, bool is_flat_edge, pathend_t *,
+                        bool);
     RENDER_API void epsf_init(node_t * n);
     RENDER_API void epsf_free(node_t * n);
     RENDER_API shape_desc *find_user_shape(const char *);
@@ -136,7 +142,7 @@ RENDER_API textlabel_t *make_label(void *obj, char *str, bool is_html,
     RENDER_API void resolvePorts (edge_t* e);
     RENDER_API void round_corners(GVJ_t *job, pointf *AF, size_t sides,
                                   graphviz_polygon_style_t style, int filled);
-    RENDER_API int routesplinesinit(void);
+RENDER_API void routesplinesinit(void);
     RENDER_API pointf *routesplines(path *, size_t *);
     RENDER_API void routesplinesterm(void);
     RENDER_API pointf* simpleSplineRoute(pointf, pointf, Ppoly_t, size_t *, int);
@@ -153,7 +159,8 @@ RENDER_API textlabel_t *make_label(void *obj, char *str, bool is_html,
     RENDER_API void textfont_dict_close(GVC_t *gvc);
     RENDER_API void translate_bb(Agraph_t *, int);
     RENDER_API int wedgedEllipse(GVJ_t *job, pointf *pf, const char *clrs);
-    RENDER_API void update_bb_bz(boxf *bb, pointf *cp);
+    // update bounding box to contain a Bézier segment
+    RENDER_API void update_bb_bz(boxf *bb, const pointf *cp);
     RENDER_API boxf xdotBB (graph_t* g);
 
 #undef RENDER_API

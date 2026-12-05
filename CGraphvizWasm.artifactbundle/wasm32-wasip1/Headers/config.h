@@ -33,12 +33,11 @@ typedef SSIZE_T ssize_t;
 /* #undef HAVE_GD_XPM */
 /* #undef HAVE_GD_FONTCONFIG */
 /* #undef HAVE_GD_FREETYPE */
-/* #undef HAVE_LASI */
 /* #undef HAVE_LIBZ */
 /* #undef HAVE_GTS */
 /* #undef HAVE_PANGOCAIRO */
 /* #undef HAVE_POPPLER */
-#define HAVE_QUARTZ
+/* #undef HAVE_QUARTZ */
 /* #undef HAVE_RSVG */
 /* #undef HAVE_WEBP */
 
@@ -46,7 +45,7 @@ typedef SSIZE_T ssize_t;
 #define BROWSER "xdg-open"
 #define DEFAULT_DPI 96
 #define GVPLUGIN_CONFIG_FILE "config8"
-#define PACKAGE_VERSION "16.1.0"
+#define PACKAGE_VERSION "16.1.2"
 
 // Conditional values
 /* #undef DARWIN */

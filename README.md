@@ -189,9 +189,9 @@ The three libraries in this repository are built from unmodified Graphviz releas
 
 | Artifact | Platforms | Graphviz | Rebuild with |
 |---|---|---|---|
-| `Graphviz.xcframework` | macOS, iOS, iOS Simulator | 16.1.0 | `./build_xcframework.sh` |
-| `CGraphvizWasm.artifactbundle` | wasm32-wasip1 | 16.1.0 | `./build_wasm_static.sh` |
-| `CGraphviz.artifactbundle` | Linux x86_64 | 16.1.0 | `./build_linux_static.sh` |
+| `Graphviz.xcframework` | macOS, iOS, iOS Simulator | 16.1.2 | `./build_xcframework.sh` |
+| `CGraphvizWasm.artifactbundle` | wasm32-wasip1 | 16.1.2 | `./build_wasm_static.sh` |
+| `CGraphviz.artifactbundle` | Linux x86_64 | 16.1.2 | `./build_linux_static.sh` |
 
 On the 1st of each month, the [Graphviz upgrade workflow](.github/workflows/graphviz-upgrade.yml) checks for a newer Graphviz release. If there is one, it moves the pin with `scripts/bump-graphviz.sh`, rebuilds all three libraries (Linux and wasm on Ubuntu, the xcframework on macOS), re-records the digests, runs `swift test` and the `scripts/*.test.sh` checks, and opens a PR. It never merges. Start it by hand with a version and `open_pr` off for a dry run.
 
@@ -208,4 +208,4 @@ Graphviz source for each version is at https://gitlab.com/graphviz/graphviz (tag
 
 ## License
 
-This repository is licensed under the [Eclipse Public License 2.0](LICENSE), the license of the Graphviz version it bundles (16.1.0; a few `lib/vpsc` files in Graphviz carry a Common Public License 1.0 header). Nothing else is vendored: no GLib, GTS, expat, zlib or iconv.
+This repository is licensed under the [Eclipse Public License 2.0](LICENSE), the license of the Graphviz version it bundles (16.1.2; a few `lib/vpsc` files in Graphviz carry a Common Public License 1.0 header). Nothing else is vendored: no GLib, GTS, expat, zlib or iconv.
