@@ -33,7 +33,7 @@ extension UnsafeMutablePointer where Pointee == Agnode_t {
         free(cVal)
     }
 
-    /// Get a node attribute value, empty if there is none.
+    /// Empty if there is none.
     public func get(_ param: GVNodeParameters) -> String {
         attribute(param.rawValue, of: self)
     }

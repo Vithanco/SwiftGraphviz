@@ -15,9 +15,7 @@ import GraphvizBridge
 public enum GraphvizError: Error, Hashable {
     case noPath
     case headTailMissing
-    /// With Graphviz's reason, which names the line.
     case invalidDOT(String)
-    /// With Graphviz's reason.
     case layoutFailed(String)
 }
 

@@ -61,8 +61,6 @@ public extension UnsafeMutablePointer where Pointee == Agraph_t {
         attribute(param.rawValue, of: self)
     }
 
-    // MARK: - Elements
-
     var name: String { graphvizName(of: self) }
 
     var nodes: [GVNode] {

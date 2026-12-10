@@ -1,8 +1,3 @@
-//
-//  WithLayout.swift
-//  SwiftGraphviz
-//
-
 import GraphvizBridge
 
 /// Lays out `dot` and hands the graph to `body`. The graph is freed afterwards,

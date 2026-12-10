@@ -1,10 +1,4 @@
-//
-//  TraversalTests.swift
-//  SwiftGraphvizTests
-//
-//  Going through a laid-out graph without GraphvizBridge, which is why it is not imported.
-//
-
+// GraphvizBridge is left out on purpose: none of this may need the C functions.
 import Testing
 import SwiftGraphviz
 

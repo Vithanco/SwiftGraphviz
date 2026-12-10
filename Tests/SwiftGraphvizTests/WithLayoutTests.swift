@@ -1,10 +1,3 @@
-//
-//  WithLayoutTests.swift
-//  SwiftGraphvizTests
-//
-//  DOT in, a laid-out graph and Graphviz's own words out.
-//
-
 import Testing
 import SwiftGraphviz
 

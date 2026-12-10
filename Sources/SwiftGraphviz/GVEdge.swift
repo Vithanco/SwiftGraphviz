@@ -33,7 +33,7 @@ public extension UnsafeMutablePointer where Pointee == Agedge_t {
         free(cVal)
     }
 
-    /// Get an edge attribute value, empty if there is none.
+    /// Empty if there is none.
     func get(_ param: GVEdgeParameters) -> String {
         attribute(param.rawValue, of: self)
     }
