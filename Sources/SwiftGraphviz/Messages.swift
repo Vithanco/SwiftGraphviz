@@ -12,7 +12,7 @@ public struct GVMessage: Equatable, Sendable {
     }
 
     public let severity: Severity
-    public var text: String
+    public let text: String
 
     public init(severity: Severity, text: String) {
         self.severity = severity
@@ -22,7 +22,9 @@ public struct GVMessage: Equatable, Sendable {
 
 /// Runs `body` and returns what Graphviz warned or complained about meanwhile,
 /// which otherwise goes to stderr. Like every use of Graphviz, one at a time.
-public func collectingMessages<R>(_ body: () -> R) -> (result: R, messages: [GVMessage]) {
+public func collectingMessages<R, E: Error>(
+    _ body: () throws(E) -> R
+) throws(E) -> (result: R, messages: [GVMessage]) {
     let outerFragments = messageFragments
     messageFragments = []
     let outer = agseterrf { fragment in
@@ -33,7 +35,7 @@ public func collectingMessages<R>(_ body: () -> R) -> (result: R, messages: [GVM
         _ = agseterrf(outer)
         messageFragments = outerFragments
     }
-    let result = body()
+    let result = try body()
     return (result, assembled(messageFragments))
 }
 
@@ -41,14 +43,14 @@ private nonisolated(unsafe) var messageFragments: [String] = []
 
 /// A message arrives as "Warning" or "Error", then ": ", then its text in one or more parts.
 private func assembled(_ fragments: [String]) -> [GVMessage] {
-    var messages: [GVMessage] = []
+    var messages: [(severity: GVMessage.Severity, text: String)] = []
     for fragment in fragments {
         switch fragment {
-        case "Warning": messages.append(GVMessage(severity: .warning, text: ""))
-        case "Error": messages.append(GVMessage(severity: .error, text: ""))
+        case "Warning": messages.append((.warning, ""))
+        case "Error": messages.append((.error, ""))
         case ": " where messages.last?.text.isEmpty == true: continue
         default:
-            if messages.isEmpty { messages.append(GVMessage(severity: .error, text: "")) }
+            if messages.isEmpty { messages.append((.error, "")) }
             messages[messages.count - 1].text += fragment
         }
     }

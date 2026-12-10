@@ -50,6 +50,23 @@ extension GraphvizTests {
             #expect(collectingMessages { 42 }.result == 42)
         }
 
+        @Test func anErrorKeepsItsTypeAndEndsTheCollection() {
+            struct Stop: Error, Equatable {}
+            func failing() throws(Stop) { throw Stop() }
+
+            let outer = collectingMessages { () -> Stop? in
+                do throws(Stop) {
+                    _ = try collectingMessages { () throws(Stop) in try failing() }
+                    return nil
+                } catch {
+                    _ = agmemread("digraph { b -> ; }")
+                    return error
+                }
+            }
+            #expect(outer.result == Stop())
+            #expect(outer.messages.count == 1)
+        }
+
         @Test func anInnerCollectionKeepsItsMessagesToItself() {
             let outer = collectingMessages {
                 let inner = messages("digraph { a [shape=inner]; }")
