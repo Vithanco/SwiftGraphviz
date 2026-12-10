@@ -7,4 +7,5 @@ described on [GitHub](https://github.com/Vithanco/SwiftGraphviz/releases).
 
 ## 0.9.3
 
-- New `collectingMessages`: run Graphviz calls and get their warnings and errors back as values, instead of on stderr.
+- New `withLayout(of:engine:)`: lay out DOT without the C functions. It frees the graph afterwards, returns Graphviz's warnings instead of printing them, and throws its reason when it fails.
+- `GVLayoutEngine` gains `circo`, `osage`, `patchwork` and `sfdp`, and can be made from Graphviz's name for an engine. `GraphvizError` gains `invalidDOT` and `layoutFailed`. A `switch` over either needs the new cases.

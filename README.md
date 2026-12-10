@@ -41,6 +41,16 @@ gvFreeLayout(gblGVContext, g)
 agclose(g)
 ```
 
+### Laying out DOT
+
+`withLayout` reads the DOT, lays it out, frees everything afterwards, and throws Graphviz's reason if it fails:
+
+```swift
+let (bounds, messages) = try withLayout(of: "digraph { a -> b }", engine: .dot) { graph in
+    GVRect(box: gd_bb(graph))
+}
+```
+
 ### Drawing an edge
 
 `EdgeLayout.controlPoints` holds the raw cubic bezier points: a start point followed by groups of three (control 1, control 2, end). Build a path with whatever drawing API you use, e.g. Core Graphics:
@@ -111,7 +121,7 @@ On top of the C API, the package provides:
 - `ClusterLayout` — label position + bounding rect
 
 **Enums** for type-safe Graphviz attribute names and values:
-- `GVLayoutEngine` — `.dot`, `.neato`, `.fdp`, `.twopi`, `.nop`, `.nop2`
+- `GVLayoutEngine` — `.dot`, `.neato`, `.fdp`, `.twopi`, `.circo`, `.osage`, `.patchwork`, `.sfdp`, `.nop`, `.nop2`
 - `GVEdgeParameters`, `GVNodeParameters`, `GVGraphParameters` — attribute names
 - `GVEdgeStyle` — `.curved`, `.lines`, `.polyLines`, `.orthogonal`, `.splines`
 - `GVEdgeEnding` — `.none`, `.normal`, `.dot`, `.diamond`
