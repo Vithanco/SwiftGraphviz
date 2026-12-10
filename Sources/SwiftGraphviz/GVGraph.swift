@@ -58,12 +58,24 @@ public extension UnsafeMutablePointer where Pointee == Agraph_t {
 
     /// Get a graph-level attribute value.
     func get(_ param: GVGraphParameters) -> String {
-        let cName = strdup(param.rawValue)
-        defer { free(cName) }
-        if let result = agget(self, cName) {
-            return String(cString: result)
-        }
-        return ""
+        attribute(param.rawValue, of: self)
+    }
+
+    // MARK: - Elements
+
+    var name: String { graphvizName(of: self) }
+
+    var nodes: [GVNode] {
+        elements(from: agfstnode(self)) { agnxtnode(self, $0) }
+    }
+
+    var edges: [GVEdge] {
+        nodes.flatMap { node in elements(from: agfstout(self, node)) { agnxtout(self, $0) } }
+    }
+
+    /// The subgraphs directly inside this graph, clusters included.
+    var subgraphs: [GVGraph] {
+        elements(from: agfstsubg(self)) { agnxtsubg($0) }
     }
 
     // MARK: - I/O
@@ -104,4 +116,26 @@ public extension UnsafeMutablePointer where Pointee == Agraph_t {
     func unflatten(doFan: Bool = false, maxMinlen: Int32 = 0, chainLimit: Int32 = 0) {
         agUnflatten(self, doFan ? 1 : 0, maxMinlen, chainLimit)
     }
+}
+
+private func elements<T>(
+    from first: UnsafeMutablePointer<T>?, next: (UnsafeMutablePointer<T>) -> UnsafeMutablePointer<T>?
+) -> [UnsafeMutablePointer<T>] {
+    var elements: [UnsafeMutablePointer<T>] = []
+    var current = first
+    while let element = current {
+        elements.append(element)
+        current = next(element)
+    }
+    return elements
+}
+
+func attribute(_ name: String, of element: UnsafeMutableRawPointer) -> String {
+    let cName = strdup(name)
+    defer { free(cName) }
+    return agget(element, cName).map { String(cString: $0) } ?? ""
+}
+
+func graphvizName(of element: UnsafeMutableRawPointer) -> String {
+    agnameof(element).map { String(cString: $0) } ?? ""
 }

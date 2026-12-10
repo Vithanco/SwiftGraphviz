@@ -46,8 +46,8 @@ agclose(g)
 `withLayout` reads the DOT, lays it out, frees everything afterwards, and throws Graphviz's reason if it fails:
 
 ```swift
-let (bounds, messages) = try withLayout(of: "digraph { a -> b }", engine: .dot) { graph in
-    GVRect(box: gd_bb(graph))
+let (positions, messages) = try withLayout(of: "digraph { a -> b }") { graph in
+    graph.nodes.map { ($0.name, $0.pos) }
 }
 ```
 
@@ -110,9 +110,9 @@ All Graphviz C functions are callable directly: `agopen`, `agnode`, `agedge`, `a
 On top of the C API, the package provides:
 
 **Pointer extensions** for setting attributes and reading layout results:
-- `GVGraph.setDefault(_:value:)`, `.set(_:_:)`, `.get(_:)`
-- `GVNode.set(_:_:)`, `.pos`, `.width`, `.height`, `.size`, `.rect`
-- `GVEdge.set(_:_:)`, `.getPath()` (bezier points as `[GVPoint]`), `.labelPos`, `.arrowHead`, `.arrowTail`
+- `GVGraph.setDefault(_:value:)`, `.set(_:_:)`, `.get(_:)`, `.nodes`, `.edges`, `.subgraphs`, `.name`, `.rect`
+- `GVNode.set(_:_:)`, `.get(_:)`, `.name`, `.pos`, `.width`, `.height`, `.size`, `.rect`
+- `GVEdge.set(_:_:)`, `.get(_:)`, `.tail`, `.head`, `.getPath()` (bezier points as `[GVPoint]`), `.labelPos`, `.arrowHead`, `.arrowTail`, `.hasArrowHead`, `.hasArrowTail`
 - `GVGraph.asString`, `.saveTo(fileName:)`, `.unflatten()`
 
 **Layout structs** that snapshot results into safe value types:

@@ -57,25 +57,14 @@ func edge(_ graph: GVGraph, _ tail: String, _ head: String) throws -> GVEdge {
 }
 
 /// All edges with their endpoints, in Graphviz iteration order (by tail node,
-/// then edge creation order). `agtail`/`aghead` are C macros Swift can't import;
-/// for an out-edge the head is `edge.pointee.node`.
+/// then edge creation order).
 func allEdgesWithEnds(_ graph: GVGraph) -> [(tail: GVNode, head: GVNode, edge: GVEdge)] {
-    var result: [(tail: GVNode, head: GVNode, edge: GVEdge)] = []
-    var n = agfstnode(graph)
-    while let current = n {
-        var e = agfstout(graph, current)
-        while let ce = e {
-            result.append((tail: current, head: ce.pointee.node, edge: ce))
-            e = agnxtout(graph, ce)
-        }
-        n = agnxtnode(graph, current)
-    }
-    return result
+    graph.edges.map { (tail: $0.tail, head: $0.head, edge: $0) }
 }
 
 /// All edges, in Graphviz iteration order.
 func allEdges(_ graph: GVGraph) -> [GVEdge] {
-    allEdgesWithEnds(graph).map(\.edge)
+    graph.edges
 }
 
 /// Reads a string attribute from any Graphviz object (graph, node, edge).

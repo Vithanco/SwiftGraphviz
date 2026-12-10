@@ -6,7 +6,6 @@
 //
 
 import Testing
-import GraphvizBridge
 import SwiftGraphviz
 
 extension GraphvizTests {
@@ -19,7 +18,7 @@ extension GraphvizTests {
         }
 
         @Test func theGraphIsLaidOut() throws {
-            let (size, messages) = try withLayout(of: "digraph { a -> b [label=x]; }") { GVRect(box: gd_bb($0)).size }
+            let (size, messages) = try withLayout(of: "digraph { a -> b [label=x]; }") { $0.rect.size }
             #expect(size.width > 0)
             #expect(size.height > 0)
             #expect(messages.isEmpty)
@@ -27,7 +26,7 @@ extension GraphvizTests {
 
         @Test(arguments: GVLayoutEngine.allCases.filter { $0 != .nop && $0 != .nop2 })
         func everyEngineLaysOut(engine: GVLayoutEngine) throws {
-            let width = try withLayout(of: "graph { a -- b; }", engine: engine) { GVRect(box: gd_bb($0)).size.width }
+            let width = try withLayout(of: "graph { a -- b; }", engine: engine) { $0.rect.size.width }
             #expect(width.result > 0)
         }
 

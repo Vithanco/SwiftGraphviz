@@ -36,6 +36,8 @@ textlabel_t* ed_tail_label(Agedge_t* e);
 double ed_label_fontsize(Agedge_t* e);
 double ed_headlabel_fontsize(Agedge_t* e);
 double ed_taillabel_fontsize(Agedge_t* e);
+Agnode_t* ed_tail(Agedge_t* e);
+Agnode_t* ed_head(Agedge_t* e);
 pointf* ed_lp(Agedge_t* n);
 pointf* ed_head_lp(Agedge_t* n);
 pointf* ed_tail_lp(Agedge_t* n);

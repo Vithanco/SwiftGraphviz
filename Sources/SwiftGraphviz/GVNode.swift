@@ -33,6 +33,13 @@ extension UnsafeMutablePointer where Pointee == Agnode_t {
         free(cVal)
     }
 
+    /// Get a node attribute value, empty if there is none.
+    public func get(_ param: GVNodeParameters) -> String {
+        attribute(param.rawValue, of: self)
+    }
+
+    public var name: String { graphvizName(of: self) }
+
     // MARK: - Layout results
 
     public var pos: GVPoint {
