@@ -5,7 +5,7 @@ described on [GitHub](https://github.com/Vithanco/SwiftGraphviz/releases).
 
 ## Unreleased
 
-## 0.9.3
+## 0.10.0
 
 - New `withLayout(of:engine:)`: lay out DOT without the C functions. It frees the graph afterwards, returns Graphviz's warnings instead of printing them, and throws its reason when it fails.
 - Go through a graph in Swift: `nodes`, `edges`, `subgraphs`, an edge's `tail` and `head`, every `name`, and attributes with `get`. `hasArrowHead` and `hasArrowTail` say which arrows were drawn.
