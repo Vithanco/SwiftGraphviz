@@ -111,6 +111,14 @@ double ed_taillabel_fontsize(Agedge_t* e) {
 }
 
 
+Agnode_t* ed_tail(Agedge_t* e){
+    return agtail(e);
+}
+
+Agnode_t* ed_head(Agedge_t* e){
+    return aghead(e);
+}
+
 pointf* ed_lp(Agedge_t* e){
     textlabel_t* label;
     label = ED_label(e);

@@ -34,6 +34,9 @@ public func pixelToInchParameter(_ x: GVPoints) -> String {
 // MARK: - Parameter Enums
 
 public enum GVEdgeParameters: String, CaseIterable {
+    case id
+    case color
+    case penwidth
     case arrowtail
     case arrowhead
     case dir

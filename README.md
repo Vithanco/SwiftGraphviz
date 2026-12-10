@@ -41,6 +41,16 @@ gvFreeLayout(gblGVContext, g)
 agclose(g)
 ```
 
+### Laying out DOT
+
+`withLayout` reads the DOT, lays it out, frees everything afterwards, and throws Graphviz's reason if it fails:
+
+```swift
+let (positions, messages) = try withLayout(of: "digraph { a -> b }") { graph in
+    graph.nodes.map { ($0.name, $0.pos) }
+}
+```
+
 ### Drawing an edge
 
 `EdgeLayout.controlPoints` holds the raw cubic bezier points: a start point followed by groups of three (control 1, control 2, end). Build a path with whatever drawing API you use, e.g. Core Graphics:
@@ -100,9 +110,9 @@ All Graphviz C functions are callable directly: `agopen`, `agnode`, `agedge`, `a
 On top of the C API, the package provides:
 
 **Pointer extensions** for setting attributes and reading layout results:
-- `GVGraph.setDefault(_:value:)`, `.set(_:_:)`, `.get(_:)`
-- `GVNode.set(_:_:)`, `.pos`, `.width`, `.height`, `.size`, `.rect`
-- `GVEdge.set(_:_:)`, `.getPath()` (bezier points as `[GVPoint]`), `.labelPos`, `.arrowHead`, `.arrowTail`
+- `GVGraph.setDefault(_:value:)`, `.set(_:_:)`, `.get(_:)`, `.nodes`, `.edges`, `.subgraphs`, `.name`, `.rect`
+- `GVNode.set(_:_:)`, `.get(_:)`, `.name`, `.pos`, `.width`, `.height`, `.size`, `.rect`
+- `GVEdge.set(_:_:)`, `.get(_:)`, `.tail`, `.head`, `.getPath()` (bezier points as `[GVPoint]`), `.labelPos`, `.arrowHead`, `.arrowTail`, `.hasArrowHead`, `.hasArrowTail`
 - `GVGraph.asString`, `.saveTo(fileName:)`, `.unflatten()`
 
 **Layout structs** that snapshot results into safe value types:
@@ -111,7 +121,7 @@ On top of the C API, the package provides:
 - `ClusterLayout` — label position + bounding rect
 
 **Enums** for type-safe Graphviz attribute names and values:
-- `GVLayoutEngine` — `.dot`, `.neato`, `.fdp`, `.twopi`, `.nop`, `.nop2`
+- `GVLayoutEngine` — `.dot`, `.neato`, `.fdp`, `.twopi`, `.circo`, `.osage`, `.patchwork`, `.sfdp`, `.nop`, `.nop2`
 - `GVEdgeParameters`, `GVNodeParameters`, `GVGraphParameters` — attribute names
 - `GVEdgeStyle` — `.curved`, `.lines`, `.polyLines`, `.orthogonal`, `.splines`
 - `GVEdgeEnding` — `.none`, `.normal`, `.dot`, `.diamond`

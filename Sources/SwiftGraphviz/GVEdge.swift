@@ -33,6 +33,14 @@ public extension UnsafeMutablePointer where Pointee == Agedge_t {
         free(cVal)
     }
 
+    /// Empty if there is none.
+    func get(_ param: GVEdgeParameters) -> String {
+        attribute(param.rawValue, of: self)
+    }
+
+    var tail: GVNode { ed_tail(self) }
+    var head: GVNode { ed_head(self) }
+
     // MARK: - Layout results
 
     var labelPos: GVPoint? {
@@ -102,18 +110,18 @@ public extension UnsafeMutablePointer where Pointee == Agedge_t {
     }
 
     var arrowHead: GVPoint? {
-        guard let spline = spline, let bezier = spline.pointee.list else {
-            fatalError()
-        }
-        return pointTransformToGVPoint(bezier.pointee.ep)
+        (spline?.pointee.list?.pointee.ep).map(pointTransformToGVPoint)
     }
 
     var arrowTail: GVPoint? {
-        guard let spline = spline, let bezier = spline.pointee.list else {
-            fatalError()
-        }
-        return pointTransformToGVPoint(bezier.pointee.sp)
+        (spline?.pointee.list?.pointee.sp).map(pointTransformToGVPoint)
     }
+
+    /// Whether Graphviz drew an arrow at the head; `arrowHead` has a point on any edge with a path.
+    var hasArrowHead: Bool { (spline?.pointee.list?.pointee.eflag ?? 0) != 0 }
+
+    /// Whether Graphviz drew an arrow at the tail; `arrowTail` has a point on any edge with a path.
+    var hasArrowTail: Bool { (spline?.pointee.list?.pointee.sflag ?? 0) != 0 }
 
     var headPortPos: GVPoint {
         return pointTransformToGVPoint(ed_headPort_pos(self))

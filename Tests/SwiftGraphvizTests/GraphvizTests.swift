@@ -56,34 +56,6 @@ func edge(_ graph: GVGraph, _ tail: String, _ head: String) throws -> GVEdge {
     return try #require(e, "edge \(tail) -> \(head) not found")
 }
 
-/// All edges with their endpoints, in Graphviz iteration order (by tail node,
-/// then edge creation order). `agtail`/`aghead` are C macros Swift can't import;
-/// for an out-edge the head is `edge.pointee.node`.
-func allEdgesWithEnds(_ graph: GVGraph) -> [(tail: GVNode, head: GVNode, edge: GVEdge)] {
-    var result: [(tail: GVNode, head: GVNode, edge: GVEdge)] = []
-    var n = agfstnode(graph)
-    while let current = n {
-        var e = agfstout(graph, current)
-        while let ce = e {
-            result.append((tail: current, head: ce.pointee.node, edge: ce))
-            e = agnxtout(graph, ce)
-        }
-        n = agnxtnode(graph, current)
-    }
-    return result
-}
-
-/// All edges, in Graphviz iteration order.
-func allEdges(_ graph: GVGraph) -> [GVEdge] {
-    allEdgesWithEnds(graph).map(\.edge)
-}
-
-/// Reads a string attribute from any Graphviz object (graph, node, edge).
-func attribute<T>(_ object: UnsafeMutablePointer<T>, _ name: String) -> String? {
-    let value = name.withCString { agget(UnsafeMutableRawPointer(object), UnsafeMutablePointer(mutating: $0)) }
-    return value.map { String(cString: $0) }
-}
-
 /// The graph's bounding box (root graph or cluster).
 func boundingBox(_ graph: GVGraph) -> GVRect {
     GVRect(box: gd_bb(graph))
