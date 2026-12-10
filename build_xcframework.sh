@@ -328,6 +328,7 @@ collect_headers() {
         lib/gvc/gvcjob.h
         lib/gvc/gvcommon.h
         lib/gvc/gvplugin.h
+        lib/gvc/gvplugin_textlayout.h
         lib/gvc/gvconfig.h
         lib/gvc/gvcproc.h
         lib/cgraph/cgraph.h
