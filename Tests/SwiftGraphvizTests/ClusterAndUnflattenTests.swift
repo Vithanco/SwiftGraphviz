@@ -95,7 +95,7 @@ extension GraphvizTests {
         @Test func maxMinlenStaggersLeafEdges() throws {
             try withLayout(Self.fan, prepare: { $0.unflatten(maxMinlen: 3) }) { g in
                 // Leaf edges get minlen 1, 2, 3, 1, 2 in creation order.
-                let minlens = allEdges(g).map { attribute($0, "minlen") }
+                let minlens = g.edges.map { attribute("minlen", of: $0) }
                 #expect(minlens == ["1", "2", "3", "1", "2"])
 
                 // ...which spreads the leaves over three ranks below a.
@@ -113,8 +113,8 @@ extension GraphvizTests {
 
         @Test func zeroParametersChangeNothing() throws {
             try withLayout(Self.fan, prepare: { $0.unflatten() }) { g in
-                #expect(allEdges(g).count == 5)
-                #expect(allEdges(g).allSatisfy { (attribute($0, "minlen") ?? "").isEmpty })
+                #expect(g.edges.count == 5)
+                #expect(g.edges.allSatisfy { attribute("minlen", of: $0).isEmpty })
                 let ys = Set(try ["b", "c", "d", "e", "f"].map { try node(g, $0).pos.y })
                 #expect(ys.count == 1)
             }
@@ -124,8 +124,8 @@ extension GraphvizTests {
             try withLayout("digraph G { x; y; z; }", prepare: { $0.unflatten(chainLimit: 3) }) { g in
                 // Two invisible edges x -> y -> z are added.
                 #expect(agnedges(g) == 2)
-                #expect(attribute(try edge(g, "x", "y"), "style") == "invis")
-                #expect(attribute(try edge(g, "y", "z"), "style") == "invis")
+                #expect(try edge(g, "x", "y").get(.style) == "invis")
+                #expect(try edge(g, "y", "z").get(.style) == "invis")
 
                 let x = try node(g, "x").pos
                 let y = try node(g, "y").pos

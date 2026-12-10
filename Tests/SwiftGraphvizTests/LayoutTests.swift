@@ -154,7 +154,7 @@ extension GraphvizTests {
                 #expect(bb.origin == .zero)
                 #expect(isClose(bb.size.width, 54))
                 #expect(isClose(bb.size.height, 180))
-                for e in allEdges(g) {
+                for e in g.edges {
                     for p in try e.getPath() {
                         #expect(bb.contains(p))
                     }
@@ -220,9 +220,10 @@ extension GraphvizTests {
         @Test func edgesConnectTheirEndpointsAndFitInBoundingBox() throws {
             try withLayout(Self.triangle, engine: .neato) { g in
                 let bb = boundingBox(g)
-                let edges = allEdgesWithEnds(g)
+                let edges = g.edges
                 #expect(edges.count == 3)
-                for (tail, head, e) in edges {
+                for e in edges {
+                    let (tail, head) = (e.tail, e.head)
                     let points = try e.getPath()
                     #expect(points.count >= 4)
                     let first = points[0]
