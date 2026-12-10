@@ -5,4 +5,6 @@ described on [GitHub](https://github.com/Vithanco/SwiftGraphviz/releases).
 
 ## Unreleased
 
+## 0.9.3
+
 - New `collectingMessages`: run Graphviz calls and get their warnings and errors back as values, instead of on stderr.
