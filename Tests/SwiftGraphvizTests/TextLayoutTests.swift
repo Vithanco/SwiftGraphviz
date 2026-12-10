@@ -22,39 +22,38 @@ extension GraphvizTests {
             }
         }
 
-        @Test func aLabelGetsTheSizeTheCallerGivesIt() throws {
-            defer { measureLabel = nil }
-            let size = GVSize(width: 250, height: 70)
+        @Test func aLabelGetsTheWidthTheCallerGivesItAndGraphvizsHeight() throws {
+            let builtin = try labelSize()
+            defer { measureLabelWidth = nil }
 
-            measureLabel = { _, _, _ in size }
+            measureLabelWidth = { _, _, _ in 250 }
 
-            #expect(try labelSize() == size)
+            #expect(try labelSize() == GVSize(width: 250, height: builtin.height))
         }
 
         @Test func theCallerIsToldTheTextAndItsFont() throws {
-            defer { measureLabel = nil }
-            let size = GVSize(width: 400, height: 20)
+            defer { measureLabelWidth = nil }
 
-            measureLabel = { text, fontName, fontSize in
-                text == "größer" && fontName == "Mine" && fontSize == 17 ? size : nil
+            measureLabelWidth = { text, fontName, fontSize in
+                text == "größer" && fontName == "Mine" && fontSize == 17 ? 400 : nil
             }
 
-            #expect(try labelSize("größer", size: 17) == size)
+            #expect(try labelSize("größer", size: 17).width == 400)
         }
 
         @Test func eachLineIsMeasuredOnItsOwn() throws {
-            defer { measureLabel = nil }
+            defer { measureLabelWidth = nil }
 
-            measureLabel = { text, _, _ in GVSize(width: text == "wide" ? 300 : 10, height: 20) }
+            measureLabelWidth = { text, _, _ in text == "wide" ? 300 : 10 }
 
-            #expect(try labelSize("wide\\nx") == GVSize(width: 300, height: 40))
+            #expect(try labelSize("wide\\nx").width == 300)
         }
 
         @Test func aLabelTheCallerDeclinesIsLeftToGraphviz() throws {
             let builtin = try labelSize()
-            defer { measureLabel = nil }
+            defer { measureLabelWidth = nil }
 
-            measureLabel = { _, _, _ in nil }
+            measureLabelWidth = { _, _, _ in nil }
 
             #expect(try labelSize() == builtin)
         }
@@ -62,8 +61,8 @@ extension GraphvizTests {
         @Test func withoutACallerGraphvizMeasuresAgain() throws {
             let builtin = try labelSize()
 
-            measureLabel = { _, _, _ in GVSize(width: 300, height: 30) }
-            measureLabel = nil
+            measureLabelWidth = { _, _, _ in 300 }
+            measureLabelWidth = nil
 
             #expect(try labelSize() == builtin)
         }

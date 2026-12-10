@@ -15,9 +15,12 @@
 
 GVC_t * loadGraphvizLibraries(void) ;
 
-/// Behind Swift's `measureLabel`. `textlayout` sets `span->size` or returns false;
+/// Behind Swift's `measureLabelWidth`. `textlayout` sets `span->size` or returns false;
 /// NULL removes it. All contexts share the latest function.
 void setTextLayout(GVC_t *gvc, bool (*textlayout)(textspan_t *span, char **fontpath));
+
+/// Line height over font size, as Graphviz sets its own labels.
+double lineSpacing(void);
 
 ///NODES
 pointf nd_coord(Agnode_t* n);

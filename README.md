@@ -157,9 +157,9 @@ finishGraphviz()
 Graphviz is built without a text layout plugin, so it knows the widths of a few common fonts only. To size labels in any other font, supply a function that measures one line of text:
 
 ```swift
-measureLabel = { text, fontName, fontSize in
+measureLabelWidth = { text, fontName, fontSize in
     guard fontName == "DM Sans" else { return nil }  // Graphviz measures it
-    return GVSize(width: myWidth(of: text, size: fontSize), height: fontSize * 1.2)
+    return myWidth(of: text, size: fontSize)
 }
 ```
 
