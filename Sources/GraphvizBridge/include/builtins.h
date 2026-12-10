@@ -15,6 +15,11 @@
 
 GVC_t * loadGraphvizLibraries(void) ;
 
+/// Lets the caller measure labels, for fonts Graphviz has no widths for.
+/// `textlayout` sets `span->size` for one line of text, or returns false to leave
+/// it to Graphviz. NULL removes it. All contexts share the latest function.
+void setTextLayout(GVC_t *gvc, bool (*textlayout)(textspan_t *span, char **fontpath));
+
 ///NODES
 pointf nd_coord(Agnode_t* n);
 double nd_width(Agnode_t* n);

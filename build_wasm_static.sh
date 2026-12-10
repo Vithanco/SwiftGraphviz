@@ -90,7 +90,8 @@ PLUGIN_COMPONENTS=(core dot_layout neato_layout)
 
 SRC_HEADERS=(
     lib/gvc/gvc.h lib/gvc/gvcint.h lib/gvc/gvcext.h lib/gvc/gvcjob.h
-    lib/gvc/gvcommon.h lib/gvc/gvplugin.h lib/gvc/gvconfig.h lib/gvc/gvcproc.h
+    lib/gvc/gvcommon.h lib/gvc/gvplugin.h lib/gvc/gvplugin_textlayout.h
+    lib/gvc/gvconfig.h lib/gvc/gvcproc.h
     lib/cgraph/cgraph.h lib/cdt/cdt.h
     lib/common/types.h lib/common/color.h lib/common/geom.h lib/common/arith.h
     lib/common/textspan.h lib/common/usershape.h lib/common/render.h

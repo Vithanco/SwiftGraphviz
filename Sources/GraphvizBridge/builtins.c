@@ -6,6 +6,7 @@
 //
 
 #include "builtins.h"
+#include "gvplugin_textlayout.h"
 
 // Static plugin registration — used on all platforms.
 // Both Apple (xcframework) and Linux (artifact bundle) link Graphviz statically,
@@ -38,6 +39,12 @@ GVC_t * loadGraphvizLibraries(void) {
     gvAddLibrary(gvc, &gvplugin_neato_layout_LTX_library);
 
     return gvc;
+}
+
+void setTextLayout(GVC_t *gvc, bool (*textlayout)(textspan_t *span, char **fontpath)) {
+    static gvtextlayout_engine_t engine;
+    engine.textlayout = textlayout;
+    gvc->textlayout.engine = textlayout ? &engine : NULL;
 }
 
 pointf nd_coord(Agnode_t* n) {

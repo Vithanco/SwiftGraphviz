@@ -152,6 +152,18 @@ public var gblGVContext: GVGlobalContextPointer
 finishGraphviz()
 ```
 
+### Measuring labels yourself
+
+Graphviz is built without a text layout plugin, so it knows the widths of a few common fonts only. To size labels in any other font, give it your own measurements:
+
+```swift
+setTextLayout(gblGVContext) { span, _ in
+    guard let span, let text = span.pointee.str else { return false }  // false: Graphviz measures it
+    span.pointee.size = pointf(x: myWidth(of: String(cString: text)), y: 16)
+    return true
+}
+```
+
 ## What's Included in the Prebuilt Libraries
 
 The prebuilt Graphviz libraries bundle only what's needed for layout:
