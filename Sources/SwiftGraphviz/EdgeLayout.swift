@@ -28,13 +28,13 @@ public struct EdgeLayout: Equatable, Hashable, Sendable {
         self.headLabelPos = gvEdge.headLabelPos
         self.tailLabelPos = gvEdge.tailLabelPos
 
+        let points = try gvEdge.getPath()
         guard let head = gvEdge.arrowHead, let tail = gvEdge.arrowTail else {
             throw GraphvizError.headTailMissing
         }
         arrowHead = head
         arrowTail = tail
 
-        let points = try gvEdge.getPath()
         controlPoints = points
         arrowHead2 = points[points.count - 1]
         arrowTail2 = points[0]

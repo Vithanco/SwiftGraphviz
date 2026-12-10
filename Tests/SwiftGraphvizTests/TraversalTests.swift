@@ -51,11 +51,19 @@ extension GraphvizTests {
             #expect(drawn == [[head, tail]])
         }
 
+        private static let pathless = "digraph { splines=none; a -> b; }"
+
         @Test func anEdgeWithoutAPathHasNoArrows() throws {
-            let drawn = try read("digraph { a -> b [style=invis]; splines=none }") {
-                $0.edges.map { $0.hasArrowHead || $0.hasArrowTail }
+            let arrows = try read(Self.pathless) { graph in
+                graph.edges.map { [$0.hasArrowHead, $0.hasArrowTail, $0.arrowHead != nil, $0.arrowTail != nil] }
             }
-            #expect(drawn == [false])
+            #expect(arrows == [[false, false, false, false]])
+        }
+
+        @Test func anEdgeWithoutAPathHasNoLayout() {
+            #expect(throws: GraphvizError.noPath) {
+                try withLayout(of: Self.pathless) { graph throws(GraphvizError) in try EdgeLayout(gvEdge: graph.edges[0]) }
+            }
         }
     }
 }
