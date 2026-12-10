@@ -177,7 +177,7 @@ jobs:
         if: env.OPEN_PR != 'true'
         run: |
           tar -czf "$RUNNER_TEMP/upgrade-$VERSION.tar.gz" Graphviz.xcframework CGraphviz.artifactbundle \
-            CGraphvizWasm.artifactbundle artifacts.sha256 README.md \
+            CGraphvizWasm.artifactbundle artifacts.sha256 README.md CHANGELOG.md \
             build_xcframework.sh build_wasm_static.sh build_linux_static.sh Containerfile.build
       - uses: actions/upload-artifact@v7
         if: env.OPEN_PR != 'true'
@@ -198,7 +198,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add -A Graphviz.xcframework CGraphviz.artifactbundle CGraphvizWasm.artifactbundle \
-            artifacts.sha256 README.md build_xcframework.sh build_wasm_static.sh build_linux_static.sh Containerfile.build
+            artifacts.sha256 README.md CHANGELOG.md build_xcframework.sh build_wasm_static.sh build_linux_static.sh Containerfile.build
           git commit -m "feat(deps): bump bundled Graphviz to $VERSION on all platforms"
           # The branch is the workflow's own; a leftover one from a run whose PR step failed is replaced.
           git push --force -u origin "$branch"

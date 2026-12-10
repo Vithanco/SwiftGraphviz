@@ -32,6 +32,13 @@ wasi-sdk needed. VGraph links it in-process. Select the wasm binary target with
 
 Swift tools version: 6.0. Minimum platforms: macOS 15, iOS 18. Linux requires Swift 6.2+ (for artifact bundle support).
 
+## Changelog and releases
+
+A change that people who build on SwiftGraphviz would notice gets one unwrapped line
+under `## Unreleased` in `CHANGELOG.md`, in the same commit and in their words. `just
+release X.Y.Z` gives those lines the version, and `just publish` makes them the GitHub
+release's notes; the tag is the only other place the version is stated.
+
 ## Architecture
 
 SwiftGraphviz is a Swift wrapper around the C Graphviz library for computing graph layouts. It has three layers:

@@ -5,6 +5,7 @@
 /Package.swift                    @Vithanco
 /*.sh                             @Vithanco
 /scripts/                         @Vithanco
+/justfile                         @Vithanco
 /Containerfile.build              @Vithanco
 /wasm-toolchain.cmake             @Vithanco
 /wasm_compat.h                    @Vithanco
