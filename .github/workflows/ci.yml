@@ -42,6 +42,20 @@ jobs:
       - run: swift build
       - run: swift test
 
+  # Plain `swift build` for both wasm SDKs, as the Swift Package Index and consumers run it.
+  wasm:
+    name: WebAssembly (Swift 6.4)
+    runs-on: ubuntu-latest
+    container: swift:6.4.3
+    steps:
+      - uses: actions/checkout@v7
+      - run: >
+          swift sdk install
+          https://download.swift.org/swift-6.4.3-release/wasm-sdk/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz
+          --checksum 5f24408dc9737ce4cb23b7e3ed4306cabfa02cc02f22ab260b14579b955d4b12
+      - run: swift build --swift-sdk swift-6.4.3-RELEASE_wasm
+      - run: swift build --swift-sdk swift-6.4.3-RELEASE_wasm-embedded --scratch-path .build-embedded
+
   macos:
     name: macOS (Xcode 26)
     runs-on: macos-26

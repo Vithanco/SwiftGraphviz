@@ -89,12 +89,12 @@ Then add `"SwiftGraphviz"` to your target's dependencies.
 | macOS 15+ | Swift 6.0+ | `Graphviz.xcframework` |
 | iOS 18+ (device and simulator) | Swift 6.0+ | `Graphviz.xcframework` |
 | Linux x86_64 | Swift 6.2+ (artifact bundles, SE-0482) | `CGraphviz.artifactbundle` |
-| WebAssembly (`wasm32-unknown-wasip1`, incl. Embedded Swift) | Swift wasm SDK | `CGraphvizWasm.artifactbundle` |
+| WebAssembly (`wasm32-unknown-wasip1`, incl. Embedded Swift) | Swift 6.2+ and its wasm SDK | `CGraphvizWasm.artifactbundle` |
 
-Apple and Linux are picked automatically. WebAssembly is a cross-compile, so opt in with an environment variable:
+The right one is picked automatically. For WebAssembly, name a regular or an embedded SDK:
 
 ```bash
-GRAPHVIZ_WASM=1 swift build --swift-sdk <your wasm SDK, e.g. swift-6.4.2-RELEASE_wasm-embedded>
+swift build --swift-sdk <your wasm SDK, e.g. swift-6.4.3-RELEASE_wasm>
 ```
 
 See [WASM.md](WASM.md) for the full wasm workflow and its limitations.

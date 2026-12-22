@@ -94,16 +94,15 @@ Both compile cleanly under **Embedded Swift** for `wasm32-unknown-wasip1`
 (verified 2026-07-12 with `swift-6.3.3-RELEASE_wasm-embedded`, again 2026-11-11 with `swift-6.4.2-RELEASE_wasm-embedded`):
 
 ```sh
-GRAPHVIZ_WASM=1 swift build --swift-sdk swift-6.4.2-RELEASE_wasm-embedded
+swift build --swift-sdk swift-6.4.3-RELEASE_wasm-embedded
 ```
+
+The regular SDK (`swift-6.4.3-RELEASE_wasm`) works too.
 
 Package.swift wiring (all conditioned on `.wasi`):
 - GraphvizBridge `cSettings`: `.define("_WASI_EMULATED_SIGNAL")` — Graphviz headers
   pull in `<signal.h>` via `types.h`.
-- SwiftGraphviz `swiftSettings`: `-Xcc -D_WASI_EMULATED_SIGNAL` (propagates the
-  define to the transitive CGraphviz/GraphvizBridge Clang **module** builds — a
-  target's own cSettings don't reach dependency module compilation),
-  `.enableExperimentalFeature("Embedded")`, `-wmo`.
+- Embedded Swift is not set here: the `_wasm-embedded` SDK turns it on for every module.
 - SwiftGraphviz `linkerSettings`: `.linkedLibrary("c++")` scoped to non-wasi.
 
 Embedded-specific source changes made:
@@ -128,8 +127,7 @@ OK  (wasi exit code: 0)
 ```
 
 **Consumer recipe** — minimal, because SwiftGraphviz carries the wasm details itself:
-- A consumer target only needs `.enableExperimentalFeature("Embedded", .when(platforms: [.wasi]))`
-  and (app-dependent) a stack bump `-Xlinker -z -Xlinker stack-size=1048576`.
+- A consumer target only needs (app-dependent) a stack bump `-Xlinker -z -Xlinker stack-size=1048576`.
 - **No `-Xcc -D_WASI_EMULATED_SIGNAL`, no `-lsetjmp`/`-lwasi-emulated-signal`/`-lc++`.**
   SwiftGraphviz's `linkerSettings` provide the link libs (via safe `.linkedLibrary`,
   which — unlike `unsafeFlags` — does not block version-based SwiftPM consumption).
@@ -170,14 +168,8 @@ with just `-lc++`, and needs no `__cxa_*` stubs. Native/Linux builds keep ipsep/
 (Verified: the smoke links and runs with no shims.)
 
 ### 2. Package.swift wiring — done
-`Package.swift` selects `CGraphvizWasm.artifactbundle` when `GRAPHVIZ_WASM` is
-set (the manifest runs on the host and can't otherwise detect a wasm
-cross-compile):
-
-```sh
-GRAPHVIZ_WASM=1 swift build --swift-sdk swift-6.4.2-RELEASE_wasm-embedded \
-  -Xlinker -lsetjmp -Xlinker -lwasi-emulated-signal
-```
+`GraphvizBridge` depends on `CGraphvizWasm.artifactbundle` only when the target
+platform is WASI, so nothing has to be set for a wasm build.
 
 ### 3. VGraph integration — DONE ✅
 VGraph's `VGraphvizLib` in-process adapter links this artifact bundle on `.wasi`,

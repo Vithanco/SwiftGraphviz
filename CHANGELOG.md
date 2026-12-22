@@ -5,6 +5,8 @@ described on [GitHub](https://github.com/Vithanco/SwiftGraphviz/releases).
 
 ## Unreleased
 
+- WebAssembly builds need no `GRAPHVIZ_WASM=1` any more, and work with the regular Swift SDK for WebAssembly as well as the embedded one.
+
 ## 0.10.0
 
 - New `withLayout(of:engine:)`: lay out DOT without the C functions. It frees the graph afterwards, returns Graphviz's warnings instead of printing them, and throws its reason when it fails.
