@@ -89,21 +89,12 @@ modules — use a browser or Node (V8) to test.
 
 The C library, the Swift side and the VGraph integration are done.
 
-### 1. Compile SwiftGraphviz + GraphvizBridge for embedded wasm — DONE ✅
-Both compile cleanly under **Embedded Swift** for `wasm32-unknown-wasip1`
-(verified 2026-07-12 with `swift-6.3.3-RELEASE_wasm-embedded`, again 2026-11-11 with `swift-6.4.2-RELEASE_wasm-embedded`):
+### 1. Compile SwiftGraphviz + GraphvizBridge for wasm — DONE ✅
+CI builds both with the regular and the embedded SDK:
 
 ```sh
-swift build --swift-sdk swift-6.4.3-RELEASE_wasm-embedded
+swift build --swift-sdk swift-6.4.3-RELEASE_wasm   # or ..._wasm-embedded
 ```
-
-The regular SDK (`swift-6.4.3-RELEASE_wasm`) works too.
-
-Package.swift wiring (all conditioned on `.wasi`):
-- GraphvizBridge `cSettings`: `.define("_WASI_EMULATED_SIGNAL")` — Graphviz headers
-  pull in `<signal.h>` via `types.h`.
-- Embedded Swift is not set here: the `_wasm-embedded` SDK turns it on for every module.
-- SwiftGraphviz `linkerSettings`: `.linkedLibrary("c++")` scoped to non-wasi.
 
 Embedded-specific source changes made:
 - `@MainActor func finishGraphviz()` → dropped under `#if os(WASI)` (no global
