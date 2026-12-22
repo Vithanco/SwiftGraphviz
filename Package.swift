@@ -2,36 +2,22 @@
 
 import PackageDescription
 
-// Binary target selection.
-//
-// The SPM manifest is evaluated on the HOST, so `#if os(...)` reflects the machine
-// running `swift build`, not the build *target*. That's fine for native macOS/iOS
-// (xcframework) and native Linux (artifact bundle), but a WebAssembly build is a
-// CROSS-compile from macOS or Linux — the host check can't detect it. Opt in
-// explicitly via the GRAPHVIZ_WASM env var when cross-compiling to wasm32-wasi:
-//
-//   GRAPHVIZ_WASM=1 swift build --swift-sdk wasm32-unknown-wasi
-//
-// See WASM.md for the full workflow and CGraphvizWasm.artifactbundle build steps.
-let graphvizTarget: Target
-if Context.environment["GRAPHVIZ_WASM"] != nil {
-    graphvizTarget = .binaryTarget(
-        name: "CGraphviz",
-        path: "CGraphvizWasm.artifactbundle"
-    )
-} else {
-    #if os(Linux)
-    graphvizTarget = .binaryTarget(
-        name: "CGraphviz",
-        path: "CGraphviz.artifactbundle"
-    )
-    #else
-    graphvizTarget = .binaryTarget(
-        name: "CGraphviz",
-        path: "Graphviz.xcframework"
-    )
-    #endif
-}
+// `os()` here is the machine running the build, not the target platform.
+#if os(Linux)
+let nativeLibrary = "CGraphviz.artifactbundle"
+#else
+let nativeLibrary = "Graphviz.xcframework"
+#endif
+var graphvizBinaries: [Target] = [.binaryTarget(name: "CGraphviz", path: nativeLibrary)]
+var bridgeDependencies: [Target.Dependency] = [
+    .target(name: "CGraphviz", condition: .when(platforms: [.macOS, .iOS, .linux]))
+]
+
+// SwiftPM before 6.2 can't load a bundle with a static library, even when not building for wasm.
+#if compiler(>=6.2)
+graphvizBinaries.append(.binaryTarget(name: "CGraphvizWasm", path: "CGraphvizWasm.artifactbundle"))
+bridgeDependencies.append(.target(name: "CGraphvizWasm", condition: .when(platforms: [.wasi])))
+#endif
 
 let package = Package(
     name: "SwiftGraphviz",
@@ -42,15 +28,12 @@ let package = Package(
     products: [
         .library(name: "SwiftGraphviz", targets: ["SwiftGraphviz"]),
     ],
-    targets: [
-        // Graphviz C library: xcframework on Apple, artifact bundle on Linux.
-        graphvizTarget,
-
+    targets: graphvizBinaries + [
         // C bridge: static plugin registration (builtins.c) + unflatten algorithm.
         // Wraps Graphviz macros (ND_coord, ED_label, etc.) as C functions callable from Swift.
         .target(
             name: "GraphvizBridge",
-            dependencies: ["CGraphviz"],
+            dependencies: bridgeDependencies,
             path: "Sources/GraphvizBridge",
             publicHeadersPath: "include",
             cSettings: [
@@ -63,17 +46,7 @@ let package = Package(
             name: "SwiftGraphviz",
             dependencies: ["GraphvizBridge"],
             path: "Sources/SwiftGraphviz",
-            swiftSettings: [
-                // Embedded Swift on wasm (matches VGraph's wasm targets). Must be set
-                // here too: embedded is per-module, so a dependency built non-embedded
-                // would mismatch an embedded consumer.
-                //
-                // NOTE: no `.unsafeFlags` here on purpose — a product using unsafe flags
-                // cannot be consumed via a version requirement (only path/branch). The
-                // `_WASI_EMULATED_SIGNAL` define is baked into the wasm bundle's types.h
-                // instead of passed via `-Xcc`.
-                .enableExperimentalFeature("Embedded", .when(platforms: [.wasi])),
-            ],
+            // The `_wasm-embedded` SDKs turn Embedded Swift on; doing it here breaks the regular one.
             linkerSettings: [
                 // Graphviz has C++ objects (e.g. neato layout) on every platform. The Linux
                 // bundle is built with gcc, so it needs libstdc++, not libc++.

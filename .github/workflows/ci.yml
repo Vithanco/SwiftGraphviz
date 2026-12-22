@@ -42,6 +42,25 @@ jobs:
       - run: swift build
       - run: swift test
 
+  # The Swift Package Index builds with the regular SDK and no settings.
+  wasm:
+    name: WebAssembly (Swift 6.4)
+    runs-on: ubuntu-latest
+    container: swift:6.4.3 # must match SWIFT_WASM_SDK
+    env:
+      SWIFT_WASM_SDK: "6.4.3"
+      # From swift.org's release list (swift-org-website _data/builds/swift_releases.yml).
+      SWIFT_WASM_SDK_SHA256: "5f24408dc9737ce4cb23b7e3ed4306cabfa02cc02f22ab260b14579b955d4b12"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the wasm SDK
+        run: |
+          v=$SWIFT_WASM_SDK
+          swift sdk install "https://download.swift.org/swift-$v-release/wasm-sdk/swift-$v-RELEASE/swift-$v-RELEASE_wasm.artifactbundle.tar.gz" \
+            --checksum "$SWIFT_WASM_SDK_SHA256"
+      - run: swift build --swift-sdk "swift-$SWIFT_WASM_SDK-RELEASE_wasm"
+      - run: swift build --swift-sdk "swift-$SWIFT_WASM_SDK-RELEASE_wasm-embedded" --scratch-path .build-embedded
+
   macos:
     name: macOS (Xcode 26)
     runs-on: macos-26

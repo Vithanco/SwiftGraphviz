@@ -73,8 +73,8 @@ reviews:
         matching version or build-script change, and any new unpinned download.
     - path: "Package.swift"
       instructions: |
-        Binary target selection runs on the host: `#if os(...)` picks xcframework vs
-        Linux artifact bundle, and GRAPHVIZ_WASM selects the wasm bundle for cross-builds.
+        `#if os(...)` runs on the host and picks xcframework vs Linux artifact bundle; the
+        wasm bundle is a dependency only when the target platform is WASI.
         Flag anything that breaks one of the three paths or raises minimum platforms
         (macOS 15, iOS 18, Swift tools 6.0) without saying so.
 

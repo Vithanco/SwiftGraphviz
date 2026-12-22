@@ -27,8 +27,8 @@ The Swift layer is Foundation-free and compiles under Embedded Swift. The Graphv
 library **compiles to wasm** via `./build_wasm_static.sh` (verified: ~2.4 MB
 `CGraphvizWasm.artifactbundle`), using `wasm-toolchain.cmake` + `wasm_compat.h`
 against the WASI sysroot bundled in an installed Swift wasm SDK — no separate
-wasi-sdk needed. VGraph links it in-process. Select the wasm binary target with
-`GRAPHVIZ_WASM=1 swift build --swift-sdk <...wasm-embedded>`.
+wasi-sdk needed. VGraph links it in-process. Build with
+`swift build --swift-sdk <...wasm or ...wasm-embedded>`.
 
 Swift tools version: 6.0. Minimum platforms: macOS 15, iOS 18. Linux requires Swift 6.2+ (for artifact bundle support).
 
