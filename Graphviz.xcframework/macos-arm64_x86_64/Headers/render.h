@@ -128,7 +128,7 @@ RENDER_API textlabel_t *make_label(void *obj, char *str, bool is_html,
                                    char *fontname, char *fontcolor);
 
     RENDER_API bezier *new_spline(edge_t *e, size_t sz);
-    RENDER_API char **parse_style(char *s);
+RENDER_API char **parse_style(const char *s);
     RENDER_API void place_graph_label(Agraph_t *);
     RENDER_API int place_portlabel(edge_t * e, bool head_p);
     RENDER_API void makePortLabels(edge_t * e);
